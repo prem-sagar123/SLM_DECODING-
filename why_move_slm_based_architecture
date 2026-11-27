@@ -1,0 +1,37 @@
+Why move to an SLM-based architecture?
+In transcript intelligence workflows, one common problem with general-purpose language models is that the same transcript can produce slightly different structured outputs across runs, especially for enum or classification-style fields such as sentiment, resolution status, transfer status, or topic labels. Even when prompts are well written, these fields still depend on the model's interpretation of subtle business context, which can lead to variation.
+
+A Small Language Model (SLM)-based architecture helps by giving more control over the end-to-end workflow. Instead of relying only on prompt instructions, the system can be built around explicit task definitions, structured output schemas, deterministic inference settings, validation logic, supervised fine-tuning, and reinforcement learning based post-training. This makes the workflow more consistent, reproducible, and easier to optimize for a domain.
+
+The real value is not just replacing one model with a smaller local model. The bigger change is moving from a prompt-only generative setup to a controlled and trainable system. With schema-aligned outputs, supervised fine-tuning data, reinforcement learning style optimization, and techniques such as LoRA or QLoRA, the model can learn the exact output behavior expected for transcript-analysis tasks.
+
+What problems this helps solve
+Reduces run-to-run variation in structured outputs
+Improves consistency of categorical or enum-based fields
+Makes output validation easier through predefined schemas
+Supports domain adaptation through supervised fine-tuning and reinforcement learning based post-training
+Reduces dependence on hosted API-only workflows
+Creates a cleaner path for evaluation, benchmarking, and future deployment
+What this does not solve automatically
+An SLM architecture is not a magic fix by itself. It will not automatically solve:
+
+weak or ambiguous task definitions
+inconsistent human labels
+overlapping category definitions
+poor evaluation strategy
+low-quality training data
+These still need to be handled through better schema design, validation rules, data preparation, and task-specific benchmarking.
+
+Core idea
+The goal is to turn transcript intelligence from a loosely prompted generation problem into a structured and trainable workflow:
+
+Transcript
+-> task definition
+-> prompt construction
+-> structured output schema
+-> local SLM inference
+-> response parsing and validation
+-> fine-tuning dataset creation
+-> supervised fine-tuning and RL/post-training
+-> evaluation and benchmarking
+This architecture is useful when the output must be reliable, explainable, and reusable across multiple transcript-analysis use cases.
